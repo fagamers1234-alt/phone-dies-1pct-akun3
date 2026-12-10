@@ -21,4 +21,13 @@ if (JOKE.includes("\n") || JOKE.includes("\r")) {
 
 fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(outFile, JOKE + "\n", "utf8");
+
+// Read back and verify the written file round-trips exactly.
+const written = fs.readFileSync(outFile, "utf8");
+if (written.trimEnd() !== JOKE) {
+  throw new Error("entry.txt round-trip check failed");
+}
+if (written.length > 141) {
+  throw new Error(`entry.txt too long: ${written.length} chars including newline`);
+}
 console.log(`Wrote ${JOKE.length}-char entry to ${outFile}`);
